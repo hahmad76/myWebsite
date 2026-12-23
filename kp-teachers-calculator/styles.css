@@ -64,3 +64,6 @@
 }
 
 .choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}.choice-grid label{display:block;font-weight:800;color:var(--navy);font-size:14px}.choice-grid select{display:block;width:100%;margin-top:6px}.choice-grid+.disclaimer{margin-top:0}@media(max-width:650px){.choice-grid{grid-template-columns:1fr;gap:10px}}
+
+/* Always-visible totals requested by candidates */
+tfoot th{background:#eaf3ff;color:#10356b;text-align:right;padding:12px;font-size:15px}tfoot th:last-child{text-align:center;font-weight:900;color:#0b5d9b}.grand-total{margin-top:18px;padding:18px 20px;border:2px solid #1765ad;border-radius:12px;background:#eef6ff;text-align:center}.grand-total span,.grand-total small{display:block;color:#40536b;font-size:13px;font-weight:800}.grand-total strong{display:block;color:#10356b;font-size:clamp(25px,4vw,36px);margin:4px 0}.grand-total small{font-weight:500}@media print{.grand-total{break-inside:avoid;padding:3mm;margin-top:3mm}.grand-total strong{font-size:16pt}tfoot th{font-size:8pt}}
