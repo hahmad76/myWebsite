@@ -59,13 +59,14 @@ function calculate(){
  if(conflict){valid=false;$("score-status").textContent="Check degree pathway: avoid duplicate BS credit";}
  if(sum>100.000001)valid=false;
  const academic=Math.min(sum,100);
+ $("academic-subtotal").textContent=valid?academic.toFixed(2)+" / 100":"Please correct entries";
  $("academic-result").textContent=valid?academic.toFixed(2)+" / 100":"Please correct entries";
  $("academic-total").textContent="Academic maximum: 100 marks. Leave unused degree rows blank.";
  if(!conflict)$("score-status").textContent=valid?"Valid entries":"Invalid / over 100";
  const e=val(etea),eValid=e===null||(Number.isFinite(e)&&e>=0&&e<=100);
- if(e===null){$("final-result").textContent="Pending / 200";$("final-status").textContent="Enter ETEA marks when officially announced.";$("threshold-result").textContent="Not assessed";}
- else if(!eValid||!valid){$("final-result").textContent="Check entries";$("final-status").textContent="ETEA must be 0–100 and academic entries must be valid.";$("threshold-result").textContent="Not assessed";}
- else{$("final-result").textContent=(academic+e).toFixed(2)+" / 200";$("final-status").textContent="Indicative aggregate only; official advertisement and merit rules prevail.";$("threshold-result").textContent=e>=40?"At/above 40":"Below 40";}
+ if(e===null){$("grand-total-value").textContent=valid?academic.toFixed(2)+" + ETEA pending / 200":"Please correct entries";$("grand-total-breakdown").textContent="Academic qualification subtotal: "+(valid?academic.toFixed(2):"invalid")+" / 100 · ETEA marks not entered";$("final-result").textContent="Pending / 200";$("final-status").textContent="Enter ETEA marks when officially announced.";$("threshold-result").textContent="Not assessed";}
+ else if(!eValid||!valid){$("grand-total-value").textContent="Check entries";$("grand-total-breakdown").textContent="Correct the qualification entries and ETEA marks to calculate the grand total.";$("final-result").textContent="Check entries";$("final-status").textContent="ETEA must be 0–100 and academic entries must be valid.";$("threshold-result").textContent="Not assessed";}
+ else{$("grand-total-value").textContent=(academic+e).toFixed(2)+" / 200";$("grand-total-breakdown").textContent="Academic qualifications "+academic.toFixed(2)+" + ETEA "+e.toFixed(2)+" = "+(academic+e).toFixed(2)+" marks";$("final-result").textContent=(academic+e).toFixed(2)+" / 200";$("final-status").textContent="Indicative aggregate only; official advertisement and merit rules prevail.";$("threshold-result").textContent=e>=40?"At/above 40":"Below 40";}
 }
 post.addEventListener("change",render);professionalPath.addEventListener("change",render);etea.addEventListener("input",calculate);
 $("reset").addEventListener("click",()=>{etea.value="";professionalPath.value="none";render();});
