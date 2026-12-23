@@ -11,7 +11,7 @@ const cadres={
 function setupProfessional(){
  const q=post.value==="qari";
  const options=q?[["none","No additional Education qualification"],["qari5","B.Ed (1.5) / M.Ed / MA Education"]]:[
- ["none","M.Ed (5-mark row only)"],["ade15","ADE / B.Ed (one year)"],["bed15","B.Ed (1.5 / 2.5 years)"],["edu20","MA Education / BS Education (4 years)"],["combined20","B.Ed + M.Ed / MA Education (combined 20-mark pathway)"]];
+ ["none","M.Ed (5-mark row only)"],["ade15","ADE / B.Ed (one year)"],["bed15","B.Ed (1.5 / 2.5 years)"],["maedu20","MA Education"],["bsedu20","BS Education (4 years)"],["combined20","B.Ed + M.Ed / MA Education (combined 20-mark pathway)"]];
  const previous=professionalPath.value;
  professionalPath.innerHTML=options.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join("");
  if(options.some(o=>o[0]===previous))professionalPath.value=previous;
@@ -36,7 +36,8 @@ function render(){
   if(p==="qari5")addRow("B.Ed (1.5) / M.Ed / MA Education",5,"professional");
  }else if(p==="ade15")addRow("ADE / B.Ed (one year)",15,"professional");
  else if(p==="bed15")addRow("B.Ed (1.5 / 2.5 years)",15,"professional");
- else if(p==="edu20")addRow("MA Education / BS Education (4 years)",20,"professional");
+ else if(p==="maedu20")addRow("MA Education",20,"professional");
+ else if(p==="bsedu20")addRow("BS Education (4 years)",20,"professional");
  else if(p==="combined20")addRow("B.Ed + M.Ed / MA Education (combined)",20,"professional");
  if(post.value!=="qari"&&["none","ade15","bed15"].includes(p))addRow("M.Ed",5,"med");
  calculate();
@@ -54,8 +55,8 @@ function calculate(){
   if(max===null||obt===null||!Number.isFinite(max)||!Number.isFinite(obt)||max<=0||obt<0||obt>max){cell.textContent="Check entries";valid=false;return;}
   const score=obt/max*allocation;sum+=score;cell.textContent=score.toFixed(2);
  });
- const conflict=bsEntered&&(undergradEntered||postgradEntered);
- if(conflict){valid=false;$("score-status").textContent="Choose one degree pathway";}
+ const conflict=(bsEntered&&(undergradEntered||postgradEntered))||(bsEntered&&professionalPath.value==="bsedu20");
+ if(conflict){valid=false;$("score-status").textContent="Check degree pathway: avoid duplicate BS credit";}
  if(sum>100.000001)valid=false;
  const academic=Math.min(sum,100);
  $("academic-result").textContent=valid?academic.toFixed(2)+" / 100":"Please correct entries";
