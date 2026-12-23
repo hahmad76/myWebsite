@@ -62,3 +62,5 @@
     page-break-after: auto !important;
   }
 }
+
+.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}.choice-grid label{display:block;font-weight:800;color:var(--navy);font-size:14px}.choice-grid select{display:block;width:100%;margin-top:6px}.choice-grid+.disclaimer{margin-top:0}@media(max-width:650px){.choice-grid{grid-template-columns:1fr;gap:10px}}
