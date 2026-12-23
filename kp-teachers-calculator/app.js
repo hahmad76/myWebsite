@@ -41,7 +41,7 @@ function calculate(){
  const e=number(etea.value),etestValid=e===null||(e>=0&&e<=100);
  if(e===null){$("final-result").textContent="Pending / 200";$("final-status").textContent="Enter ETEA marks after official announcement";$("etea-message").textContent="ETEA result not yet announced? Leave this box empty. Your academic score out of 100 is available now.";}
  else if(!etestValid||!valid){$("final-result").textContent="Check entries";$("final-status").textContent="ETEA marks must be between 0 and 100, and qualification entries must be valid.";}
- else{$("final-result").textContent=(safe+e).toFixed(2)+" / 200";$("final-status").textContent=e<40?"ETEA score is below the 40-mark qualifying threshold shown in the policy infographic.":"ETEA score meets the 40-mark threshold shown in the policy infographic; this is not an appointment decision.";$("etea-message").textContent="ETEA marks entered. Your final aggregate is calculated automatically.";}
+ else{$("final-result").textContent=(safe+e).toFixed(2)+" / 200";$("final-status").textContent="Aggregate only. This calculator does not determine ETEA eligibility or appointment; check the official 2026 notification and advertisement.";$("etea-message").textContent="ETEA marks entered. Your indicative aggregate is calculated automatically.";}
 }
 post.addEventListener("change",render);etea.addEventListener("input",calculate);
 $("reset").addEventListener("click",()=>{etea.value="";render();});$("print").addEventListener("click",()=>window.print());render();
