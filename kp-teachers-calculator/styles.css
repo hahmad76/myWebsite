@@ -32,3 +32,33 @@
  .credit-ribbon{margin:4mm auto 0;padding:2.5mm 4mm;border-radius:2mm;box-shadow:none;break-inside:avoid;max-width:none}
  .credit-kicker{font-size:6.5pt}.credit-ribbon strong{font-size:13pt}.credit-role,.credit-org{font-size:7pt}
 }
+
+/* Legacy-browser print fallback: avoid flex/grid pagination bugs in older Chrome. */
+@media print {
+  html, body, .wrap, .panel, .intro, .table-wrap, .etea-card, .result-grid, .credit-ribbon {
+    position: static !important;
+    float: none !important;
+    transform: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  .panel { display: block !important; }
+  .etea-card { display: block !important; width: 100% !important; }
+  .etea-card > div, .etea-card > label { display: block !important; width: 100% !important; min-width: 0 !important; }
+  .result-grid { display: block !important; width: 100% !important; }
+  .result { display: inline-block !important; vertical-align: top !important; width: 48% !important; margin: 1% 0 !important; }
+  .table-wrap { display: block !important; width: 100% !important; }
+  table { display: table !important; width: 100% !important; }
+  thead { display: table-header-group !important; }
+  tbody { display: table-row-group !important; }
+  tr { display: table-row !important; page-break-inside: avoid !important; }
+  th, td { display: table-cell !important; }
+  .credit-ribbon { display: block !important; width: 100% !important; }
+  .credit-ribbon span, .credit-ribbon strong { display: block !important; }
+  .intro, .post-label, #post, .notice, .table-wrap, .etea-card, .result-grid, .disclaimer, .credit-ribbon {
+    page-break-before: auto !important;
+    page-break-after: auto !important;
+  }
+}
