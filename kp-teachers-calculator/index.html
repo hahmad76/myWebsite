@@ -5,6 +5,29 @@
 <meta name="description" content="KP Teachers Recruitment Aggregate Marks Calculator 2026 — Schools Solutions Hub Pakistan">
 <title>KP Teachers Recruitment Aggregate Marks Calculator 2026 | SSHPK</title>
 <link rel="stylesheet" href="styles.css">
+<style>
+/* Embedded homepage presentation: keep the working calculator, omit standalone page furniture. */
+html.embed-mode,html.embed-mode body{background:#f3f7fb}
+html.embed-mode .site-head,html.embed-mode footer,html.embed-mode .policy,html.embed-mode .credit-ribbon{display:none!important}
+html.embed-mode .wrap{margin:18px auto 24px}
+html.embed-mode .intro{margin-bottom:18px}
+html.embed-mode .panel{margin-bottom:0}
+</style>
+<script>
+(function(){
+  if(new URLSearchParams(location.search).get("embed")!=="1")return;
+  document.documentElement.classList.add("embed-mode");
+  const sendHeight=function(){
+    const height=Math.ceil(Math.max(document.body.scrollHeight,document.documentElement.scrollHeight));
+    if(parent!==window)parent.postMessage({type:"sshp-calculator-height",height:height},"*");
+  };
+  window.addEventListener("load",sendHeight);
+  window.addEventListener("resize",sendHeight);
+  if("ResizeObserver" in window)new ResizeObserver(sendHeight).observe(document.body);
+  setTimeout(sendHeight,100);setTimeout(sendHeight,500);
+})();
+</script>
+
 </head>
 <body>
 <header class="site-head"><div class="brand">SSHPK <span>Schools Solutions Hub Pakistan</span></div><span class="policy-tag">Recruitment Policy 2026</span></header>
