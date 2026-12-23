@@ -33,6 +33,13 @@
 .calculator-feature-link:hover{background:#084b8c;transform:translateY(-1px)}
 @media(max-width:700px){.calculator-feature{padding:0 0 23px}.calculator-feature-card{display:block;padding:16px 15px}.calculator-feature-title{font-size:16px}.calculator-feature-desc{font-size:11px;line-height:1.5}.calculator-feature-link{display:flex;width:100%;margin-top:12px}}
 
+
+/* Embedded recruitment calculator: preserve the existing homepage position and layout. */
+.calculator-embed-section{padding:0 0 34px}
+.calculator-embed-container{width:min(1160px,92%);margin:0 auto}
+.calculator-embed-frame{display:block;width:100%;height:900px;border:0;border-radius:16px;background:#f3f7fb;overflow:hidden}
+@media(max-width:700px){.calculator-embed-section{padding:0 0 23px}.calculator-embed-container{width:100%}.calculator-embed-frame{height:1100px;border-radius:0}}
+
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8837115524897921"
      crossorigin="anonymous"></script>
@@ -118,7 +125,11 @@
 </nav>
   </div>
 </header>
-<section class="calculator-feature" id="teachers-calculator"><div class="container"><div class="calculator-feature-card"><div class="calculator-feature-copy"><span class="calculator-feature-kicker">GOVERNMENT RECRUITMENT INFORMATION</span><span class="calculator-feature-title">KP Teachers Recruitment Aggregate Marks Calculator 2026</span><span class="calculator-feature-desc">Select your cadre, enter qualification marks and estimate your academic score and ETEA aggregate.</span></div><a class="calculator-feature-link" href="kp-teachers-calculator/">Open Calculator →</a></div></div></section>
+<section class="calculator-feature calculator-embed-section" id="teachers-calculator" aria-label="KP Teachers Recruitment Aggregate Marks Calculator">
+  <div class="container calculator-embed-container">
+    <iframe id="teachers-calculator-frame" class="calculator-embed-frame" src="kp-teachers-calculator/?embed=1" title="KP Teachers Recruitment Aggregate Marks Calculator 2026" loading="eager" scrolling="no"></iframe>
+  </div>
+</section>
 <main id="main">
 <section class="hero" id="top"><div class="container hero-grid"><div><span class="eyebrow">SCHOOLS SOLUTIONS HUB PAKISTAN</span><h1>Education support, opportunities and services <span>in one place.</span></h1><p class="hero-lead">A practical education platform connecting schools, teachers, education customers and contributors with useful services, opportunities and updates.</p><div class="hero-actions"><a class="btn btn-primary" href="#services">Order a Service →</a><a class="btn btn-secondary" href="#careers">Find Opportunities →</a></div><div class="hero-note">✓ Clear pathways &nbsp; ✓ Service requests &nbsp; ✓ Career opportunities &nbsp; ✓ Education resources</div></div><aside class="hero-panel hero-updates" id="updates"><div class="section-heading"><span class="eyebrow">UPDATES</span><h2>Education updates and announcements.</h2></div></aside></div></section>
 
@@ -141,5 +152,14 @@
 <footer class="site-footer"><div class="container footer-grid"><div><div class="footer-brand">SCHOOLS SOLUTIONS HUB <strong>PAKISTAN</strong></div><p>Education services, private-school jobs, candidate opportunities and BISE Saidu Sharif Swat Omni payment — in one place.</p></div><div><strong>Explore</strong><a href="#services">Educational Services</a><a href="#school-request">Private Schools</a><a href="#teacher-interest">Candidates</a></div><div><strong>Support</strong><a href="#payments">Omni Payment</a><a href="#about">About</a><a href="#contact">Contact</a></div></div><div class="container footer-bottom">© <span id="year"></span> SCHOOLS SOLUTIONS HUB PAKISTAN. All rights reserved.</div></footer>
 <script src="script.js?v=20260902-4"></script>
 <script src="announcements-ui.js?v=20260918-1"></script>
+<script>
+/* Resize the embedded calculator to its content height. */
+window.addEventListener("message",function(event){
+  if(event.origin!==window.location.origin)return;
+  if(!event.data||event.data.type!=="sshp-calculator-height")return;
+  const frame=document.getElementById("teachers-calculator-frame");
+  if(frame&&Number.isFinite(event.data.height))frame.style.height=Math.max(720,event.data.height)+"px";
+});
+</script>
 </body>
 </html>
