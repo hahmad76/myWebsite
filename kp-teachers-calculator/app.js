@@ -42,6 +42,8 @@ function render(){
   if(key==="undergrad"||key==="postgrad")return;
   row(name,marks);
  });
+ const proChoice=professionalPath.value;
+ if(post.value!=="qari" && !["edu20","combined20"].includes(proChoice)) row("M.Ed / MA Education (additional 5-mark row)",5);
  if(bs) row("Four-year BS degree (replaces BA/BSc + MA/MSc)",35,"bs");
  else {
   const ug=cfg.base.find(x=>x[2]==="undergrad"),pg=cfg.base.find(x=>x[2]==="postgrad");
