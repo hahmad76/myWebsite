@@ -40,6 +40,8 @@ jobs:
           cp styles.css _site/
           cp script.js _site/
           cp admin.html _site/
+          if [ -d kp-teachers-calculator ]; then cp -R kp-teachers-calculator _site/kp-teachers-calculator; fi
+          if [ -f announcements-ui.js ]; then cp announcements-ui.js _site/; fi
           if [ -d assets ]; then cp -R assets _site/assets; fi
           touch _site/.nojekyll
           echo "Frontend artifact prepared successfully"
