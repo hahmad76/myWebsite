@@ -15,10 +15,9 @@
 <select id="post"><option value="general">PST / DM / CT / PET / CT-IT</option><option value="at">AT — Arabic Teacher</option><option value="tt">TT — Theology Teacher</option><option value="qari">Qari / Qaria</option></select>
 <div class="notice" id="cadre-note" role="status"></div>
 <div class="choice-grid">
-<label for="degree-path">2. Four-year degree pathway<select id="degree-path"><option value="separate">Separate BA/BSc + MA/MSc qualifications</option><option value="bs">Single four-year BS degree (35-mark combined allocation)</option></select></label>
-<label for="professional-path">3. Professional / Education qualification<select id="professional-path"></select></label>
+<label for="professional-path">2. Professional / Education qualification<select id="professional-path"></select></label>
 </div>
-<p class="disclaimer">Select only the qualification pathway that matches your documents. The four-year BS option replaces the BA/BSc and MA/MSc rows; it does not add another 35 marks on top of them.</p>
+<p class="disclaimer">Bachelor pathway: enter either BA/BSc plus MA/MSc, or the four-year BS row. If you hold a four-year BS, leave both BA/BSc and MA/MSc rows blank. The BS row carries their combined 35 marks.</p>
 <div class="table-wrap"><table><thead><tr><th>Qualification</th><th>Allocated Marks</th><th>Total Marks</th><th>Obtained Marks</th><th>Calculated Marks</th></tr></thead><tbody id="qualification-rows"></tbody></table></div>
 <div class="result-grid"><article class="result"><span>Academic score</span><strong id="academic-result">0.00 / 100</strong><small id="academic-total">Maximum 100 academic marks</small></article><article class="result"><span>Academic score status</span><strong id="score-status">Ready</strong><small>Check every entered qualification against your certificates.</small></article></div>
 <div class="etea-card"><div><h2>4. ETEA Written Test Marks</h2><p>Leave this field empty until your official ETEA result is available.</p></div><label for="etea">ETEA marks <small>Out of 100</small><input id="etea" type="number" min="0" max="100" step="0.01" inputmode="decimal" placeholder="Enter marks"></label></div>
@@ -26,7 +25,7 @@
 <div class="actions"><button id="reset" type="button" class="secondary">Clear all entries</button><button id="print" type="button">Print result</button></div>
 <p class="disclaimer"><strong>Important:</strong> This is an independent candidate-support calculator based on the 2026 policy document supplied for this project. It is not an official ETEA result, merit list or appointment decision. The applicable advertisement and official departmental instructions prevail.</p>
 </section>
-<section class="panel policy"><h2>How to use</h2><ul><li>Select the exact post/cadre advertised.</li><li>Choose either separate BA/BSc + MA/MSc qualifications or the single four-year BS pathway, never both.</li><li>Select the highest applicable professional qualification pathway; overlapping Education qualifications are not added twice.</li><li>Enter obtained marks and maximum marks for each applicable qualification.</li><li>ETEA marks are added only when entered. The infographic indicates 40/100 as the qualifying threshold; confirm this in the relevant advertisement.</li></ul><p class="source">Policy basis: 2026 Teachers Recruitment Policy material supplied by the user. Schools Solutions Hub Pakistan · Candidate support tool.</p></section>
+<section class="panel policy"><h2>How to use</h2><ul><li>Select the exact post/cadre advertised.</li><li>Enter either BA/BSc plus MA/MSc, or the four-year BS row. Leave the alternative pathway blank; the calculator prevents double counting.</li><li>Select the highest applicable professional qualification pathway; overlapping Education qualifications are not added twice.</li><li>Enter obtained marks and maximum marks for each applicable qualification.</li><li>ETEA marks are added only when entered. The infographic indicates 40/100 as the qualifying threshold; confirm this in the relevant advertisement.</li></ul><p class="source">Policy basis: 2026 Teachers Recruitment Policy material supplied by the user. Schools Solutions Hub Pakistan · Candidate support tool.</p></section>
 </main><footer>© Schools Solutions Hub Pakistan</footer>
 <script src="app.js"></script>
 </body></html>
