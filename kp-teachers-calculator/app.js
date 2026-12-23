@@ -30,7 +30,7 @@ function render(){
 function calculate(){
  let sum=0,valid=true;
  [...rowsEl.rows].forEach(tr=>{
-  const allocation=Number(tr.dataset.allocation),isAllowed=tr.dataset.allowed==="true",inputs=tr.querySelectorAll("input"),cell=tr.children[3];
+  const allocation=Number(tr.dataset.allocation),isAllowed=tr.dataset.allowed==="true",inputs=tr.querySelectorAll("input"),cell=tr.children[4];
   if(!isAllowed){cell.textContent="0.00";return;}
   const total=number(inputs[0].value),obt=number(inputs[1].value);
   if(total===null&&obt===null){cell.textContent="0.00";return;}
