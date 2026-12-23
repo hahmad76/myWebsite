@@ -1,26 +1,20 @@
 /* KP Teachers Recruitment Aggregate Marks Calculator 2026
-   Candidate enters either BA/BSc + postgraduate row OR the four-year BS row.
-   Four-year BS allocation (35) replaces the BA/BSc (20) and MA/MSc (15) rows. */
+   BA/BSc (20) + postgraduate (15), OR four-year BS (35), never both. */
 const $=id=>document.getElementById(id);
 const post=$("post"),professionalPath=$("professional-path"),rowsEl=$("qualification-rows"),etea=$("etea");
 const cadres={
- general:{label:"PST / DM / CT / PET / CT-IT",note:"General cadre academic distribution. Enter either BA/BSc plus MA/MSc, or the four-year BS row.",base:[["SSC",15],["HSSC",20],["BA / BSc",20,"undergrad"],["MA / MSc",15,"postgrad"],["M.Phil / MS",5],["PhD",5]]},
- at:{label:"AT — Arabic Teacher",note:"AT subject qualification: MA Arabic or Shahadatul Alamia (15 marks).",base:[["SSC",15],["HSSC",20],["BA / BSc",20,"undergrad"],["MA Arabic / Shahadatul Alamia",15,"postgrad"],["M.Phil / MS",5],["PhD",5]]},
- tt:{label:"TT — Theology Teacher",note:"TT subject qualification: MA Islamiyat or Shahadatul Alamia (15 marks).",base:[["SSC",15],["HSSC",20],["BA / BSc",20,"undergrad"],["MA Islamiyat / Shahadatul Alamia",15,"postgrad"],["M.Phil / MS",5],["PhD",5]]},
- qari:{label:"Qari / Qaria",note:"Qari/Qaria has its own allocation, including Hifz-ul-Quran (15) and the specified Education qualification (5).",base:[["SSC",15],["HSSC",20],["BA / BSc",20,"undergrad"],["MA / MSc",15,"postgrad"],["Hifz-ul-Quran",15],["M.Phil / MS",5],["PhD",5]]}
+ general:{note:"General cadre academic distribution. Enter either BA/BSc plus MA/MSc, or the four-year BS row.",base:[["SSC",15],["HSSC",20],["BA / BSc",20,"undergrad"],["MA / MSc",15,"postgrad"],["M.Phil / MS",5],["PhD",5]]},
+ at:{note:"AT subject qualification: MA Arabic or Shahadatul Alamia (15 marks).",base:[["SSC",15],["HSSC",20],["BA / BSc",20,"undergrad"],["MA Arabic / Shahadatul Alamia",15,"postgrad"],["M.Phil / MS",5],["PhD",5]]},
+ tt:{note:"TT subject qualification: MA Islamiyat or Shahadatul Alamia (15 marks).",base:[["SSC",15],["HSSC",20],["BA / BSc",20,"undergrad"],["MA Islamiyat / Shahadatul Alamia",15,"postgrad"],["M.Phil / MS",5],["PhD",5]]},
+ qari:{note:"Qari/Qaria has its own allocation, including Hifz-ul-Quran (15) and the specified Education qualification (5).",base:[["SSC",15],["HSSC",20],["BA / BSc",20,"undergrad"],["MA / MSc",15,"postgrad"],["Hifz-ul-Quran",15],["M.Phil / MS",5],["PhD",5]]}
 };
-function professionalOptions(){
+function setupProfessional(){
  const q=post.value==="qari";
- const options=q?[["none","No applicable Education qualification",0],["qari5","B.Ed (1.5) / M.Ed / MA Education",5]]:[
- ["none","No professional / Education qualification",0],
- ["ade15","ADE / B.Ed (one year)",15],
- ["bed15","B.Ed (1.5 / 2.5 years)",15],
- ["edu20","MA Education / BS Education (4 years)",20],
- ["combined20","B.Ed + M.Ed / MA Education (combined maximum)",20]
- ];
- const prior=professionalPath.value;
- professionalPath.innerHTML=options.map(o=>'<option value="'+o[0]+'" data-marks="'+o[2]+'">'+o[1]+' — '+o[2]+' marks</option>').join("");
- if(options.some(o=>o[0]===prior))professionalPath.value=prior;
+ const options=q?[["none","No additional Education qualification"],["qari5","B.Ed (1.5) / M.Ed / MA Education"]]:[
+ ["none","M.Ed (5-mark row only)"],["ade15","ADE / B.Ed (one year)"],["bed15","B.Ed (1.5 / 2.5 years)"],["edu20","MA Education / BS Education (4 years)"],["combined20","B.Ed + M.Ed / MA Education (combined 20-mark pathway)"]];
+ const previous=professionalPath.value;
+ professionalPath.innerHTML=options.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join("");
+ if(options.some(o=>o[0]===previous))professionalPath.value=previous;
 }
 function addRow(name,allocation,key=""){
  const tr=document.createElement("tr");tr.dataset.allocation=allocation;tr.dataset.key=key;
@@ -32,17 +26,19 @@ function addRow(name,allocation,key=""){
  totalCell.append(total);obtCell.append(obt);tr.append(label,alloc,totalCell,obtCell,score);rowsEl.append(tr);
 }
 function render(){
- const cfg=cadres[post.value];$("cadre-note").textContent=cfg.note;
- professionalOptions();rowsEl.innerHTML="";
- cfg.base.forEach(([name,marks,key])=>{
-  if(key==="undergrad"||key==="postgrad")return;
-  addRow(name,marks);
- });
+ const cfg=cadres[post.value];$("cadre-note").textContent=cfg.note;setupProfessional();rowsEl.innerHTML="";
+ cfg.base.forEach(([name,marks,key])=>{if(key!=="undergrad"&&key!=="postgrad")addRow(name,marks);});
  const ug=cfg.base.find(x=>x[2]==="undergrad"),pg=cfg.base.find(x=>x[2]==="postgrad");
- addRow(ug[0],ug[1],"undergrad");
- addRow(pg[0],pg[1],"postgrad");
+ addRow(ug[0],ug[1],"undergrad");addRow(pg[0],pg[1],"postgrad");
  addRow("Four-year BS degree (combined BA/BSc + MA/MSc allocation)",35,"bs");
- if(post.value!=="qari"&&!["edu20","combined20"].includes(professionalPath.value))addRow("M.Ed / MA Education (additional 5-mark row)",5);
+ const p=professionalPath.value;
+ if(post.value==="qari"){
+  if(p==="qari5")addRow("B.Ed (1.5) / M.Ed / MA Education",5,"professional");
+ }else if(p==="ade15")addRow("ADE / B.Ed (one year)",15,"professional");
+ else if(p==="bed15")addRow("B.Ed (1.5 / 2.5 years)",15,"professional");
+ else if(p==="edu20")addRow("MA Education / BS Education (4 years)",20,"professional");
+ else if(p==="combined20")addRow("B.Ed + M.Ed / MA Education (combined)",20,"professional");
+ if(post.value!=="qari"&&["none","ade15","bed15"].includes(p))addRow("M.Ed",5,"med");
  calculate();
 }
 function val(input){return input.value.trim()===""?null:Number(input.value);}
@@ -58,23 +54,19 @@ function calculate(){
   if(max===null||obt===null||!Number.isFinite(max)||!Number.isFinite(obt)||max<=0||obt<0||obt>max){cell.textContent="Check entries";valid=false;return;}
   const score=obt/max*allocation;sum+=score;cell.textContent=score.toFixed(2);
  });
- if(bsEntered&&(undergradEntered||postgradEntered)){
-  valid=false;
-  $("score-status").textContent="Choose one degree pathway";
- } 
- const pro=Number(professionalPath.selectedOptions[0]?.dataset.marks||0);
- sum+=pro;
+ const conflict=bsEntered&&(undergradEntered||postgradEntered);
+ if(conflict){valid=false;$("score-status").textContent="Choose one degree pathway";}
  if(sum>100.000001)valid=false;
  const academic=Math.min(sum,100);
  $("academic-result").textContent=valid?academic.toFixed(2)+" / 100":"Please correct entries";
- $("academic-total").textContent="Professional qualification: "+pro+" marks; maximum academic score 100.";
- if(!(bsEntered&&(undergradEntered||postgradEntered)))$("score-status").textContent=valid?"Valid entries":"Invalid / over 100";
+ $("academic-total").textContent="Academic maximum: 100 marks. Leave unused degree rows blank.";
+ if(!conflict)$("score-status").textContent=valid?"Valid entries":"Invalid / over 100";
  const e=val(etea),eValid=e===null||(Number.isFinite(e)&&e>=0&&e<=100);
  if(e===null){$("final-result").textContent="Pending / 200";$("final-status").textContent="Enter ETEA marks when officially announced.";$("threshold-result").textContent="Not assessed";}
  else if(!eValid||!valid){$("final-result").textContent="Check entries";$("final-status").textContent="ETEA must be 0–100 and academic entries must be valid.";$("threshold-result").textContent="Not assessed";}
- else{$("final-result").textContent=(academic+e).toFixed(2)+" / 200";$("final-status").textContent="Indicative aggregate only; the official advertisement and merit rules prevail.";$("threshold-result").textContent=e>=40?"At/above 40":"Below 40";}
+ else{$("final-result").textContent=(academic+e).toFixed(2)+" / 200";$("final-status").textContent="Indicative aggregate only; official advertisement and merit rules prevail.";$("threshold-result").textContent=e>=40?"At/above 40":"Below 40";}
 }
-post.addEventListener("change",render);professionalPath.addEventListener("change",calculate);etea.addEventListener("input",calculate);
+post.addEventListener("change",render);professionalPath.addEventListener("change",render);etea.addEventListener("input",calculate);
 $("reset").addEventListener("click",()=>{etea.value="";professionalPath.value="none";render();});
 $("print").addEventListener("click",()=>window.print());
 render();
