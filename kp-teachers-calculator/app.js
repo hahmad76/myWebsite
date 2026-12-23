@@ -21,10 +21,10 @@ function render(){
  const cfg=cadres[post.value];$("cadre-note").textContent=cfg.note;rowsEl.innerHTML="";
  cfg.rows.forEach(([name,allocation,allowed=true],i)=>{
   const tr=document.createElement("tr");const na=!allowed||allocation===0;
-  tr.innerHTML=`<td>${name}${na?' <span class="na">(Not allowed for this post)</span>':''}</td><td>${na?'—':allocation}</td><td></td><td class="calc">${na?'0.00': '0.00'}</td>`;
+  tr.innerHTML=`<td>${name}${na?' <span class="na">(Not applicable for this post)</span>':''}</td><td>${na?'—':allocation}</td><td></td><td></td><td class="calc">${na?'0.00':'0.00'}</td>`;
   const total=document.createElement("input"),obt=document.createElement("input");total.type=obt.type="number";total.min=obt.min="0";total.step=obt.step="any";total.inputMode=obt.inputMode="decimal";total.placeholder=obt.placeholder=na?"Not applicable":"Enter marks";total.setAttribute("aria-label",name+" total marks");obt.setAttribute("aria-label",name+" obtained marks");
   if(na){total.disabled=obt.disabled=true;}else{total.addEventListener("input",calculate);obt.addEventListener("input",calculate);}
-  tr.children[2].append(total,obt);tr.dataset.allocation=allocation;tr.dataset.allowed=String(!na);rowsEl.append(tr);
+  tr.children[2].append(total);tr.children[3].append(obt);tr.dataset.allocation=allocation;tr.dataset.allowed=String(!na);rowsEl.append(tr);
  });calculate();
 }
 function calculate(){
